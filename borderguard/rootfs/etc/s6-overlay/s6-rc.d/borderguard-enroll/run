@@ -1,0 +1,35 @@
+#!/command/with-contenv bashio
+# shellcheck shell=bash
+# Enrolls this machine as a server with the code of the options, unless it already is one
+
+declare code
+declare name
+declare waited
+
+waited=0
+until vpn-client-ctl status --json > /dev/null 2>&1; do
+    waited=$((waited + 1))
+    if [ "${waited}" -gt 60 ]; then
+        bashio::exit.nok "The client does not answer: see the lines above."
+    fi
+    sleep 1
+done
+
+if [ "$(vpn-client-ctl status --json | jq -r '.authenticated')" = "true" ]; then
+    bashio::log.info "This machine is already enrolled."
+    exit 0
+fi
+
+if ! bashio::config.has_value 'enrollment_code'; then
+    bashio::log.warning "Not enrolled: set the option enrollment_code, the code VPN Manager shows in \"Enroll a server\"."
+    exit 0
+fi
+
+code="$(bashio::config 'enrollment_code')"
+name="$(bashio::config 'name')"
+
+bashio::log.info "Enrolling this machine as ${name}..."
+if ! vpn-client-ctl auth login --code "${code}" --name "${name}"; then
+    bashio::exit.nok "Enrollment failed: a code is valid ten minutes and works once, ask VPN Manager for a new one."
+fi
+bashio::log.info "Enrolled: the option enrollment_code can be emptied."

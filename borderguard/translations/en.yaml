@@ -1,0 +1,15 @@
+---
+configuration:
+  install_script_url:
+    name: Installation link
+    description: >-
+      The link of the installation script, as VPN Manager shows it in "Enroll a server",
+      tab "With installation", between "curl -fsSL" and "|". It holds the key of your company.
+  enrollment_code:
+    name: Enrollment code
+    description: >-
+      The code (XXXX-XXXX) VPN Manager gives to enroll one server. Valid ten minutes, works once:
+      once the add-on is enrolled, it can be emptied.
+  name:
+    name: Server name
+    description: The name this server takes in VPN Manager.

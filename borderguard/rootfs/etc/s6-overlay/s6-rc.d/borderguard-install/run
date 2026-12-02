@@ -1,0 +1,23 @@
+#!/command/with-contenv bashio
+# shellcheck shell=bash
+# Installs the client of the servers from the link VPN Manager gives, at each start: the newest the registrar offers
+
+declare install_script_url
+declare script
+
+if ! bashio::config.has_value 'install_script_url'; then
+    bashio::exit.nok "Set the option install_script_url: the link VPN Manager shows in \"Enroll a server\", tab \"With installation\"."
+fi
+
+install_script_url="$(bashio::config 'install_script_url')"
+script="$(mktemp)"
+
+bashio::log.info "Downloading the installation script..."
+if ! curl -fsS -o "${script}" "${install_script_url}"; then
+    bashio::exit.nok "The installation script could not be downloaded from the link of install_script_url."
+fi
+
+if ! sh "${script}" --extract; then
+    bashio::exit.nok "The client could not be installed: see the lines above."
+fi
+rm -f "${script}"

@@ -1,0 +1,15 @@
+---
+configuration:
+  install_script_url:
+    name: Lien d'installation
+    description: >-
+      Le lien du script d'installation, tel que VPN Manager le montre dans « Inscrire un serveur »,
+      onglet « Avec installation », entre « curl -fsSL » et « | ». Il porte la clé de votre entreprise.
+  enrollment_code:
+    name: Code d'inscription
+    description: >-
+      Le code (XXXX-XXXX) que VPN Manager donne pour inscrire un serveur. Valable dix minutes,
+      à usage unique : une fois l'add-on inscrit, il peut être vidé.
+  name:
+    name: Nom du serveur
+    description: Le nom que ce serveur prend dans VPN Manager.

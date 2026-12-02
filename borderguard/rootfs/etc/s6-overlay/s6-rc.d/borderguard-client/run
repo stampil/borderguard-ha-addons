@@ -1,0 +1,11 @@
+#!/command/with-contenv bashio
+# shellcheck shell=bash
+# Runs the client; its state is kept in /data, so that a restart keeps the enrollment
+
+export STATE_DIRECTORY=/data/vpn-client
+export LOGS_DIRECTORY=/data/logs
+mkdir -p "${STATE_DIRECTORY}" "${LOGS_DIRECTORY}"
+chmod 0700 "${STATE_DIRECTORY}" "${LOGS_DIRECTORY}"
+
+bashio::log.info "Starting the client..."
+exec /usr/bin/vpn-client-core-cli -log-file "${LOGS_DIRECTORY}/vpn-client.log"

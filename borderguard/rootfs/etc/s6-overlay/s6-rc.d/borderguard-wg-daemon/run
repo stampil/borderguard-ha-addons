@@ -1,0 +1,17 @@
+#!/command/with-contenv bashio
+# shellcheck shell=bash
+# Runs the daemon of the client, which drives WireGuard on this machine
+
+declare -a daemons
+
+daemons=(/usr/bin/wg-daemon-*-cli)
+if [ ! -x "${daemons[0]}" ]; then
+    bashio::exit.nok "The daemon of the client is not installed."
+fi
+
+export STATE_DIRECTORY=/data/wg-daemon
+mkdir -p "${STATE_DIRECTORY}"
+chmod 0700 "${STATE_DIRECTORY}"
+
+bashio::log.info "Starting ${daemons[0]##*/}..."
+exec "${daemons[0]}"

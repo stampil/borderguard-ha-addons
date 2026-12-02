@@ -1,0 +1,25 @@
+---
+name: Borderguard
+version: 0.1.0
+slug: borderguard
+description: Join Home Assistant to your company's Borderguard network, as a server.
+url: https://github.com/stampil/borderguard-ha-addons
+image: ghcr.io/stampil/{arch}-addon-borderguard
+startup: services
+panel_icon: mdi:vpn
+init: false
+arch:
+  - aarch64
+  - amd64
+host_network: true
+privileged:
+  - NET_ADMIN
+  - NET_RAW
+options:
+  install_script_url: ""
+  enrollment_code: ""
+  name: homeassistant
+schema:
+  install_script_url: str?
+  enrollment_code: password?
+  name: match(^[a-zA-Z0-9]([a-zA-Z0-9\-]{0,61}[a-zA-Z0-9])?$)
